@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio - Your Name</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+    /* Navbar */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 50px;
+      background: #fff;
+      box-shadow: 0px 2px 5px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+    }
+    nav .logo {
+      font-size: 20px;
+      font-weight: bold;
+      color: #5b2be0;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      margin: 0;
+      padding: 0;
+    }
+    nav ul li {
+      margin: 0 15px;
+    }
+    nav ul li a {
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+    }
+    nav ul li a.active,
+    nav ul li a:hover {
+      color: #5b2be0;
+    }
+    nav .contact-btn {
+      background: #5b2be0;
+      color: white;
+      padding: 8px 15px;
+      border-radius: 5px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    /* Hero Section */
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 60px 80px;
+      background: linear-gradient(to right, #ffffff, #f3eaff);
+    }
+    .hero-text {
+      max-width: 50%;
+    }
+    .hero-text h1 {
+      font-size: 40px;
+      margin-bottom: 20px;
+    }
+    .hero-text p {
+      font-size: 16px;
+      color: #555;
+      line-height: 1.5;
+    }
+    .hero-text .btn {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 10px 20px;
+      background: #5b2be0;
+      color: white;
+      font-weight: bold;
+      border-radius: 6px;
+      text-decoration: none;
+    }
+    .hero img {
+      max-width: 300px;
+      border-radius: 15px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <div class="logo">Kelli Mounika</div>
+    <ul>
+      <li><a href="#" class="active">Home</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Portfolio</a></li>
+      <li><a href="#">Blog</a></li>
+      <li><a href="#">Services</a></li>
+    </ul>
+    <a href="#contact" class="contact-btn">Contact</a>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Hello, I’m <br> <b>Kelli Mounika</b></h1>
+      <p>I'm a Freelance <b>Java Developer</b> and <b>Developer</b> based in Hyderabad.
+      To work as a software developer where I can learn new technologies, improve my skills, and contribute to the growth of the team and organization.</p>
+      <a href="#contact" class="btn">Say Hello!</a>
+    </div>
+    <div class="hero-img">
+      <img src="C:\Users\kmoun\OneDrive\Pictures\WhatsApp Image 2025-02-26 at 6.41.46 PM.jpeg" alt="Profile Photo">
+    </div>
+  </section>
+
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Responsive Webpage</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    /* Text section */
+    .text {
+      flex: 1;
+      padding: 20px;
+    }
+
+    .text h1 {
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+
+    .text p {
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+
+    /* Image section */
+    .image {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+    }
+
+    .image img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 10px;
+    }
+
+    /* Mobile view */
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+        text-align: center;
+      }
+      .text {
+        padding: 10px;
+      }
+      .text h1 {
+        margin-top: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="text">
+      <h1>ooty tourist places</h1>
+      <p>
+        Ooty, nestled in the Nilgiri Hills, is a picturesque hill station known for its scenic beauty and pleasant climate. 
+        Ooty tourist attractions include lush tea gardens, colonial-era architecture, and serene lakes, making it a perfect getaway.
+      </p>
+    </div>
+    <div class="image">
+      <img src="https://tse2.mm.bing.net/th/id/OIP.3rAwY9PPUIKg8ik0y9PYUQHaGI?pid=Api&P=0&h=180" alt="Sample Image">
+    </div>
+  </div>
+
+</body>
+</html>
+

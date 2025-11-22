@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Single Container Image Gallery</title>
+  <style>
+    :root{
+      --gap: 12px;
+      --bg: #0f172a;
+      --card: #0b1220;
+      --accent: #60a5fa;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: Inter, system-ui, Arial, sans-serif;
+      background: linear-gradient(180deg,var(--bg), #071124 80%);
+      color:#e6eef8;
+      min-height:100vh;
+      padding:28px;
+      display:flex;
+      align-items:flex-start;
+      justify-content:center;
+    }
+
+    .container {
+      width: min(1100px, 96%);
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:14px;
+      padding:18px;
+      box-shadow: 0 8px 30px rgba(2,6,23,0.7);
+      backdrop-filter: blur(6px);
+    }
+
+    .header {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      margin-bottom:14px;
+    }
+    .title {
+      font-size:18px;
+      font-weight:600;
+      letter-spacing:0.2px;
+    }
+    .desc {
+      font-size:13px;
+      color: #a9bfd8;
+    }
+
+    /* gallery grid inside single container */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: var(--gap);
+      align-items: stretch;
+    }
+
+    .photo {
+      position:relative;
+      border-radius:10px;
+      overflow:hidden;
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.05));
+      cursor: zoom-in;
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .photo:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 30px rgba(2,6,23,0.6);
+    }
+
+    .photo img {
+      display:block;
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      vertical-align:middle;
+    }
+
+    .caption {
+      position:absolute;
+      left:0; right:0; bottom:0;
+      padding:8px 10px;
+      font-size:13px;
+      color:#fff;
+      background: linear-gradient(180deg, rgba(0,0,0,0.0), rgba(0,0,0,0.55));
+      backdrop-filter: blur(2px);
+    }
+
+    /* simple modal / lightbox */
+    .lightbox {
+      position:fixed;
+      inset:0;
+      display:none;
+      align-items:center;
+      justify-content:center;
+      background: rgba(2,6,23,0.7);
+      z-index:1000;
+      padding:20px;
+    }
+    .lightbox.open { display:flex; }
+
+    .lightbox .inner {
+      max-width: 95%;
+      max-height: 95%;
+      border-radius:10px;
+      overflow:hidden;
+      background: #000;
+      box-shadow: 0 20px 60px rgba(2,6,23,0.8);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      position:relative;
+    }
+
+    .lightbox img {
+      max-width:100%;
+      max-height:100%;
+      display:block;
+      object-fit:contain;
+    }
+
+    .close-btn {
+      position:absolute;
+      top:8px;
+      right:8px;
+      background: rgba(255,255,255,0.06);
+      color:#fff;
+      border:0;
+      padding:8px 10px;
+      border-radius:8px;
+      cursor:pointer;
+      font-size:14px;
+    }
+
+    /* responsive tweaks */
+    @media (max-width:420px){
+      .gallery { grid-template-columns: repeat(2, 1fr); gap:10px; }
+      .title { font-size:15px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container" role="region" aria-label="Image gallery container">
+    <div class="header">
+      <div>
+        <div class="title">Gallery — all images in one container</div>
+        <div class="desc">Click an image to open it. Images are lazy-loaded and responsive.</div>
+      </div>
+      <div style="font-size:13px;color:#9fb9e6">Tiles: <strong id="count">0</strong></
