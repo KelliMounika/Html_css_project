@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Stopwatch</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 80px;
+            background: #f2f2f2;
+        }
+        .container {
+            background: #fff;
+            width: 300px;
+            margin: auto;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px #aaa;
+        }
+        #display {
+            font-size: 35px;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+        button {
+            padding: 10px 20px;
+            margin: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+        }
+        .start { background: #4CAF50; color: white; }
+        .stop { background: #FF5722; color: white; }
+        .reset { background: #2196F3; color: white; }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <div id="display">00:00:00</div>
+
+    <button class="start" onclick="start()">Start</button>
+    <button class="stop" onclick="stop()">Stop</button>
+    <button class="reset" onclick="reset()">Reset</button>
+</div>
+
+<script>
+    let hours = 0;
+    let minutes = 0;
+    let seconds = 0;
+    let timer = null;
+    let running = false;
+
+    function start() {
+        if (!running) {
+            running = true;
+            timer = setInterval(updateStopwatch, 1000);
+        }
+    }
+
+    function stop() {
+        running = false;
+        clearInterval(timer);
+    }
+
+    function reset() {
+        running = false;
+        clearInterval(timer);
+        hours = 0;
+        minutes = 0;
+        seconds = 0;
+        document.getElementById("display").innerHTML = "00:00:00";
+    }
+
+    function updateStopwatch() {
+        seconds++;
+
+        if (seconds === 60) {
+            seconds = 0;
+            minutes++;
+        }
+
+        if (minutes === 60) {
+            minutes = 0;
+            hours++;
+        }
+
+        let h = hours < 10 ? "0" + hours : hours;
+        let m = minutes < 10 ? "0" + minutes : minutes;
+        let s = seconds < 10 ? "0" + seconds : seconds;
+
+        document.getElementById("display").innerHTML = `${h}:${m}:${s}`;
+    }
+</script>
+
+</body>
+</html>
